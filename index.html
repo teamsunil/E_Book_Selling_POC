@@ -564,6 +564,25 @@ dialog::backdrop { background: rgba(28, 36, 42, .45); backdrop-filter: blur(2px)
 }
 
 </style>
+<script>
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    const viewSource = key === 'u' && event.ctrlKey &&
+      !event.altKey && !event.shiftKey && !event.metaKey;
+    const devToolsKey = ['i', 'j', 'c'].includes(key) ||
+      (event.altKey && ['KeyI', 'KeyJ', 'KeyC'].includes(event.code));
+    const devToolsShortcut = (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey) ||
+      (event.metaKey && event.altKey && !event.ctrlKey && !event.shiftKey);
+
+    if (key === 'f12' || viewSource || (devToolsKey && devToolsShortcut)) {
+      event.preventDefault();
+    }
+  });
+</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
